@@ -4,38 +4,45 @@ import QtQuick 2.11
 import QtQuick.Layouts 1.11
 import SddmComponents 2.0 as SDDM
 
-ColumnLayout {
+Item {
     id: formContainer
     SDDM.TextConstants { id: textConstants }
 
     property int p: config.ScreenPadding
     property string a: config.FormPosition
-    property alias systemButtonVisibility: systemButtons.visible
+    property alias systemButtonVisibility: input.actionAreaVisible
     property alias clockVisibility: clock.visible
     property bool virtualKeyboardActive
 
-    Clock {
-        id: clock
-        Layout.alignment: Qt.AlignHCenter | Qt.AlignBottom
-        Layout.preferredHeight: root.height / 4
-        Layout.leftMargin: p != "0" ? a == "left" ? -p : a == "right" ? p : 0 : 0
-    }
+    ColumnLayout {
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.verticalCenter: parent.verticalCenter
+        width: parent.width
+        spacing: root.font.pointSize * 0.75
 
-    Input {
-        id: input
-        Layout.alignment: Qt.AlignVCenter
-        Layout.preferredHeight: root.height / 10
-        Layout.leftMargin: p != "0" ? a == "left" ? -p : a == "right" ? p : 0 : 0
-        Layout.topMargin: virtualKeyboardActive ? -height * 1.5 : 0
-    }
+        Clock {
+            id: clock
+            Layout.alignment: Qt.AlignHCenter
+            Layout.preferredHeight: implicitHeight
+            Layout.leftMargin: p != "0" ? a == "left" ? -p : a == "right" ? p : 0 : 0
+        }
 
-    SystemButtons {
-        id: systemButtons
-        Layout.alignment: Qt.AlignHCenter | Qt.AlignBottom
-        Layout.preferredHeight: root.height / 4
-        Layout.maximumHeight: root.height / 4
-        Layout.leftMargin: p != "0" ? a == "left" ? -p : a == "right" ? p : 0 : 0
-        exposedSession: input.exposeSession
+        UserAvatar {
+            id: userAvatar
+            Layout.alignment: Qt.AlignHCenter
+            Layout.preferredHeight: height
+            Layout.topMargin: root.font.pointSize * 0.25
+            currentUserIndex: input.selectedUserIndex
+        }
+
+        Input {
+            id: input
+            Layout.alignment: Qt.AlignHCenter
+            Layout.preferredHeight: implicitHeight
+            Layout.leftMargin: p != "0" ? a == "left" ? -p : a == "right" ? p : 0 : 0
+            Layout.topMargin: virtualKeyboardActive ? -height * 0.35 : 0
+        }
+
     }
 
 }

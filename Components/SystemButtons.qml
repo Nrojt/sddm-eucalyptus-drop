@@ -8,17 +8,17 @@ RowLayout {
 
     spacing: root.font.pointSize
 
-    readonly property var suspend: ["Suspend", config.TranslateSuspend || textConstants.suspend, sddm.canSuspend]
-    readonly property var hibernate: ["Hibernate", config.TranslateHibernate || textConstants.hibernate, sddm.canHibernate]
+    readonly property var suspend: ["Suspend", config.TranslateSuspend || "Sleep", sddm.canSuspend]
     readonly property var reboot: ["Reboot", config.TranslateReboot || textConstants.reboot, sddm.canReboot]
     readonly property var shutdown: ["Shutdown", config.TranslateShutdown || textConstants.shutdown, sddm.canPowerOff]
 
     property Control exposedSession
+    property var firstButton: systemButtons.itemAt(0)
 
     Repeater {
 
         id: systemButtons
-        model: [suspend, hibernate, reboot, shutdown]
+        model: [suspend, reboot, shutdown]
 
         RoundButton {
             text: modelData[1]
@@ -42,7 +42,7 @@ RowLayout {
             Keys.onReturnPressed: clicked()
             onClicked: {
                 parent.forceActiveFocus()
-                index == 0 ? sddm.suspend() : index == 1 ? sddm.hibernate() : index == 2 ? sddm.reboot() : sddm.powerOff()
+                index == 0 ? sddm.suspend() : index == 1 ? sddm.reboot() : sddm.powerOff()
             }
             KeyNavigation.up: exposedSession
             KeyNavigation.left: parent.children[index-1]

@@ -6,7 +6,7 @@ import Qt5Compat.GraphicalEffects
 
 Item {
     id: sessionButton
-    height: root.font.pointSize
+    height: root.font.pointSize * 1.8
     width: parent.width / 2
     anchors.horizontalCenter: parent.horizontalCenter
 
@@ -14,6 +14,7 @@ Item {
     property string textConstantSession
     property int loginButtonWidth
     property Control exposeSession: selectSession
+    visible: sessionModel.count > 1
 
     ComboBox {
         id: selectSession
@@ -30,8 +31,8 @@ Item {
                 loginButton.state = "focused",
                 currentIndex = currentIndex + 1;
             if (event.key == Qt.Key_Down && !popup.opened)
-                systemButtons.children[0].focus = true,
-                systemButtons.children[0].state = "focused",
+                systemActions.firstButton.focus = true,
+                systemActions.firstButton.state = "focused",
                 currentIndex = currentIndex - 1;
             if ((event.key == Qt.Key_Left || event.key == Qt.Key_Right) && !popup.opened)
                 popup.open();
@@ -66,21 +67,17 @@ Item {
             text: (config.TranslateSession || (textConstantSession + ":")) + " " + selectSession.currentText
             color: root.palette.text
             verticalAlignment: Text.AlignVCenter
-            anchors.left: parent.left
-            anchors.leftMargin: 3
+            horizontalAlignment: Text.AlignHCenter
+            anchors.centerIn: parent
             font.pointSize: root.font.pointSize * 0.8
             Keys.onReleased: parent.popup.open()
         }
 
         background: Rectangle {
-            color: "transparent"
+            color: parent.visualFocus || parent.hovered ? Qt.rgba(1, 1, 1, 0.08) : "transparent"
+            radius: config.RoundCorners || 0
             border.width: parent.visualFocus ? 1 : 0
-            border.color: "transparent"
-            height: parent.visualFocus ? 2 : 0
-            width: displayedItem.implicitWidth
-            anchors.top: parent.bottom
-            anchors.left: parent.left
-            anchors.leftMargin: 3
+            border.color: parent.visualFocus ? root.palette.highlight : "transparent"
         }
 
         popup: Popup {

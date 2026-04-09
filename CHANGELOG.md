@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.2 - 2026-04-09
+
+- Preserve username casing everywhere it is displayed, including user selectors
+- Add a centered user avatar between the clock and login fields when SDDM exposes a profile icon
+- Move sleep, restart, shut down, and session controls into the blurred action area under the login form
+- Improve default privacy behavior and make the form width configurable
+
 ## 2.0.1 - 2026-04-09
 
 - Preserve username case when calling `sddm.login()` so non-lowercase usernames can authenticate correctly

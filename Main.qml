@@ -11,7 +11,7 @@ Pane {
     id: root
 
     height: config.ScreenHeight || Screen.height
-    width: config.ScreenWidth || Screen.ScreenWidth
+    width: config.ScreenWidth || Screen.width
 
     LayoutMirroring.enabled: config.ForceRightToLeft == "true" ? true : Qt.application.layoutDirection === Qt.RightToLeft
     LayoutMirroring.childrenInherit: true
@@ -47,10 +47,7 @@ Pane {
                                config.PartialBlur == "false" &&
                                config.FormPosition == "right" &&
                                config.BackgroundImageHAlignment == "center"
-    Component.onCompleted: {
-        Orientation.getOrientation()
-        console.log('called orientation')
-    }
+    Component.onCompleted: Orientation.getOrientation()
     Item {
         id: sizeHelper
 
@@ -81,8 +78,8 @@ Pane {
         LoginForm {
             id: form
             height: parent.height
-            // If in portrait orientation we should take up half instead of 40% of the screen to avoid crowding
-            width: parent.width / 2.5
+            // In portrait, keep the form wider to avoid crowding.
+            width: parent.width * (root.height > root.width ? 0.5 : (config.FormWidthScale || 0.4))
             anchors.horizontalCenter: config.FormPosition == "center" ? parent.horizontalCenter : undefined
             anchors.left: config.FormPosition == "left" ? parent.left : undefined
             anchors.right: config.FormPosition == "right" ? parent.right : undefined

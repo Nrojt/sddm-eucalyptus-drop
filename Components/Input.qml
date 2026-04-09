@@ -10,6 +10,8 @@ Column {
     Layout.fillWidth: true
 
     property Control exposeSession: sessionSelect.exposeSession
+    property alias actionAreaVisible: actionArea.visible
+    property int selectedUserIndex: selectUser.currentIndex
     property bool failed
 
     Item {
@@ -53,7 +55,7 @@ Column {
                 contentItem: Text {
                     text: model.name
                     font.pointSize: root.font.pointSize * 0.8
-                    font.capitalization: Font.Capitalize
+                    font.capitalization: Font.MixedCase
                     color: selectUser.highlightedIndex === index ? root.palette.highlight.hslLightness >= 0.7 ? "#444" : "white" : root.palette.window.hslLightness >= 0.8 ? root.palette.highlight.hslLightness >= 0.8 ? "#444" : root.palette.highlight : "white"
                     verticalAlignment: Text.AlignVCenter
                     horizontalAlignment: Text.AlignHCenter
@@ -162,7 +164,7 @@ Column {
             id: username
             text: config.ForceLastUser == "true" ? selectUser.currentText : null
             font.pointSize: root.font.pointSize
-            font.capitalization: config.AllowBadUsernames == "false" ? Font.Capitalize : Font.MixedCase
+            font.capitalization: Font.MixedCase
             anchors.centerIn: parent
             height: root.font.pointSize * 3
             width: parent.width
@@ -402,7 +404,7 @@ Column {
             horizontalAlignment: Text.AlignHCenter
             font.pointSize: root.font.pointSize * 0.8
             font.italic: true
-            color: root.palette.text
+            color: failed ? "#ff7a7a" : keyboard.capsLock ? root.palette.highlight : root.palette.text
             opacity: 0
             states: [
                 State {
@@ -530,14 +532,26 @@ Column {
             onClicked: sddm.login(username.text, password.text, sessionSelect.selectedSession)
             Keys.onReturnPressed: clicked()
             Keys.onEnterPressed: clicked()
-            KeyNavigation.down: sessionSelect.exposeSession
+            KeyNavigation.down: sessionSelect.visible ? sessionSelect.exposeSession : systemActions.firstButton
         }
     }
 
-    SessionButton {
-        id: sessionSelect
-        textConstantSession: textConstants.session
-        loginButtonWidth: loginButton.background.width
+    Column {
+        id: actionArea
+        width: parent.width
+        spacing: root.font.pointSize * 0.5
+
+        SessionButton {
+            id: sessionSelect
+            textConstantSession: textConstants.session
+            loginButtonWidth: loginButton.background.width
+        }
+
+        SystemButtons {
+            id: systemActions
+            anchors.horizontalCenter: parent.horizontalCenter
+            exposedSession: sessionSelect.visible ? sessionSelect.exposeSession : loginButton
+        }
     }
 
     Connections {
