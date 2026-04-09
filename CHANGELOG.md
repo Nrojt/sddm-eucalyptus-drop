@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.1 - 2026-04-09
+
+- Preserve username case when calling `sddm.login()` so non-lowercase usernames can authenticate correctly
+- Add fork attribution for the original GitLab project in the README
+
 ## 1.0 - 2022-06-17
 
 - It Lives!

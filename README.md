@@ -2,6 +2,8 @@
 
 Eucalyptus Drop is an enhanced fork of SDDM Sugar Candy by Marian Arlt.
 
+This repository is a fork of Matt Jolly's GitLab project at `https://gitlab.com/Matt.Jolly/sddm-eucalyptus-drop` and includes a fix for username case handling during login.
+
 This theme focuses on a straightforward user experience and superb functionality while offering a great degree of customisation.
 
 ![Out-of-the-box configuration](Previews/sddm-eucalyptus-drop.png)
@@ -20,7 +22,7 @@ If for some reason you cannot find the category named "Login Screen (SDDM)" in y
 
 Download the latest release zip and extract the contents to the theme directory of SDDM:
 
-`$ sddmthemeinstaller --install sddm-eucalyptus-drop-v2.0.0.zip`
+`$ sddmthemeinstaller --install sddm-eucalyptus-drop-v2.0.1.zip`
 
 This will extract all the files to a folder called "eucalyptus-drop" inside of the themes directory of SDDM.
 
