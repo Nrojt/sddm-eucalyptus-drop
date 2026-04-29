@@ -536,6 +536,11 @@ Column {
         }
     }
 
+    Item {
+        width: parent.width
+        height: actionArea.visible ? root.font.pointSize : 0
+    }
+
     Column {
         id: actionArea
         width: parent.width
